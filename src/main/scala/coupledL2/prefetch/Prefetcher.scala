@@ -290,6 +290,14 @@ class Prefetcher(implicit p: Parameters) extends PrefetchModule {
   // prefetch from upper level
   val pfRcv = if (hasReceiver) Some(Module(new PrefetchReceiver())) else None
 
+  // The receiver consumes physical addresses and leaves training, responses and translation unused.
+  io.train.ready := true.B
+  io.resp.ready := true.B
+  io.tlb_req.req.valid := false.B
+  io.tlb_req.req.bits := DontCare
+  io.tlb_req.req_kill := false.B
+  io.tlb_req.resp.ready := true.B
+
   // =================== Connection for each Prefetcher =====================
   // Rcv > VBOP > PBOP > TP
   if (hasBOP) {
