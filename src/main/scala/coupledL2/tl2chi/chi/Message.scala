@@ -29,6 +29,8 @@ import coupledL2.tl2chi.CHICohStateFwdedTrans._
 
 case object CHIIssue extends Field[String](Issue.B)
 
+case object CHIQoSKey extends Field[Int](14)
+
 case object NonSecureKey extends Field[Boolean](false)
 
 case object CHIAddrWidthKey extends Field[Int](48)
@@ -309,6 +311,10 @@ trait HasCHIMsgParameters {
 
   // Transaction request fields
   def QOS_WIDTH = CONFIG("QOS_WIDTH")
+  require(
+    p(CHIQoSKey) >= 0 && BigInt(p(CHIQoSKey)) < (BigInt(1) << QOS_WIDTH),
+    s"CHI QoS must be between 0 and ${(BigInt(1) << QOS_WIDTH) - 1}"
+  )
   def TGTID_WIDTH = NODEID_WIDTH
   def SRCID_WIDTH = NODEID_WIDTH
   def TXNID_WIDTH = CONFIG("TXNID_WIDTH") // An 8-bit field is defined for the TxnID to accommodate up to 256 outstanding transactions
