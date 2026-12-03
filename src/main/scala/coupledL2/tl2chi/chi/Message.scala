@@ -312,8 +312,8 @@ trait HasCHIMsgParameters {
   // Transaction request fields
   def QOS_WIDTH = CONFIG("QOS_WIDTH")
   require(
-    p(CHIQoSKey) >= 0 && BigInt(p(CHIQoSKey)) < (BigInt(1) << QOS_WIDTH),
-    s"CHI QoS must be between 0 and ${(BigInt(1) << QOS_WIDTH) - 1}"
+    p(CHIQoSKey) >= 0 && p(CHIQoSKey) <= 14,
+    "CHI QoS must be between 0 and 14"
   )
   def TGTID_WIDTH = NODEID_WIDTH
   def SRCID_WIDTH = NODEID_WIDTH
